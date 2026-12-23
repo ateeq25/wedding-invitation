@@ -1,0 +1,14 @@
+.heroSequence {
+  position: relative;
+}
+
+.heroSequence > section:first-child {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+}
+
+.heroSequence > section:nth-child(2) {
+  position: relative;
+  z-index: 1;
+}

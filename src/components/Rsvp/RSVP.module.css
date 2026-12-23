@@ -1,0 +1,175 @@
+
+.rsvp {
+  position: relative;
+  padding: 120px 24px;
+  background: var(--color-burgundy);
+  color: var(--color-ivory);
+}
+
+.container {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eyebrow {
+  margin-bottom: 18px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-champagne);
+}
+
+.heading {
+  margin-bottom: 20px;
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.description {
+  max-width: 460px;
+  margin: 0 auto 48px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: rgba(246, 240, 230, 0.8);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  text-align: left;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+}
+
+.field label,
+.field legend {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.field input:not([type="radio"]),
+.field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(246, 240, 230, 0.3);
+  border-radius: 0;
+  outline: none;
+  background: rgba(246, 240, 230, 0.06);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(246, 240, 230, 0.45);
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--color-champagne);
+}
+
+.field input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.attendanceOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-top: 6px;
+}
+
+.radioOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+}
+
+.radioOption input {
+  accent-color: var(--color-champagne);
+  width: 16px;
+  height: 16px;
+}
+
+.hint {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: rgba(246, 240, 230, 0.6);
+}
+
+.submitButton {
+  align-self: center;
+  min-width: 180px;
+  margin-top: 12px;
+  padding: 16px 28px;
+  border: 1px solid var(--color-champagne);
+  background: var(--color-ivory);
+  color: var(--color-burgundy);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.submitButton:hover {
+  background: transparent;
+  color: var(--color-ivory);
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.error {
+  color: #ffd0d0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.notice {
+  margin-top: 24px;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: rgba(246, 240, 230, 0.65);
+}
+
+@media (max-width: 600px) {
+  .rsvp {
+    padding: 90px 24px;
+  }
+
+  .attendanceOptions {
+    flex-direction: column;
+    gap: 16px;
+  }
+}

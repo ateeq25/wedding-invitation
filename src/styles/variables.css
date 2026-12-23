@@ -1,0 +1,28 @@
+
+:root {
+  /* Colour palette */
+  --color-ivory: #F6F0E6;
+  --color-champagne: #E4D5BE;
+  --color-dusty-rose: #80545A;
+  --color-burgundy: #632F3C;
+  --color-charcoal: #343027;
+  --color-gold: #B69A68;
+
+  /* Typography */
+  --font-heading: "Cormorant Garamond", serif;
+  --font-body: "Lato", sans-serif;
+  --font-script: "Pinyon Script", cursive;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+
+  /* Layout */
+  --container-width: 1200px;
+
+  /* Transitions */
+  --transition-smooth: 0.5s ease;
+}

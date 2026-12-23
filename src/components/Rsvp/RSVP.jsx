@@ -1,14 +1,14 @@
-
-import { useRef, useState } from 'react';
-import { submitRSVP } from '../../services/rsvp';
-import styles from './RSVP.module.css';
+import { useRef, useState } from "react";
+import { submitRSVP } from "../../services/rsvp";
+import styles from "./RSVP.module.css";
+import couple6 from "../../assets/images/couple6.jpg";
 
 function RSVP() {
-  const [name, setName] = useState('');
-  const [attendance, setAttendance] = useState('');
-  const [guests, setGuests] = useState('1');
-  const [message, setMessage] = useState('');
-  const [status, setStatus] = useState('idle');
+  const [name, setName] = useState("");
+  const [attendance, setAttendance] = useState("");
+  const [guests, setGuests] = useState("1");
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState("idle");
 
   // Prevent multiple submissions while a request is in progress.
   const submissionLock = useRef(false);
@@ -16,11 +16,11 @@ function RSVP() {
   // Keep the same ID when retrying an uncertain submission.
   const [submissionId] = useState(() => crypto.randomUUID());
 
-  const isAttending = attendance === 'Yes';
+  const isAttending = attendance === "Yes";
 
   const handleAttendanceChange = (value) => {
     setAttendance(value);
-    setGuests(value === 'Yes' ? '1' : '0');
+    setGuests(value === "Yes" ? "1" : "0");
   };
 
   const handleSubmit = async (event) => {
@@ -33,7 +33,7 @@ function RSVP() {
     if (isAttending && (!guests || Number(guests) < 1)) return;
 
     submissionLock.current = true;
-    setStatus('submitting');
+    setStatus("submitting");
 
     try {
       const result = await submitRSVP({
@@ -45,31 +45,33 @@ function RSVP() {
       });
 
       if (!result.success) {
-        throw new Error(result.message || 'Unable to submit RSVP.');
+        throw new Error(result.message || "Unable to submit RSVP.");
       }
 
-      setStatus('submitted');
+      setStatus("submitted");
     } catch (error) {
-      console.error('RSVP submission failed:', error);
+      console.error("RSVP submission failed:", error);
 
       submissionLock.current = false;
-      setStatus('error');
+      setStatus("error");
     }
   };
 
-  if (status === 'submitted') {
+  if (status === "submitted") {
     return (
-      <section className={styles.rsvp} id="rsvp">
+      <section
+        className={styles.rsvp}
+        id="rsvp"
+        style={{ "--rsvp-background": `url(${couple6})` }}
+      >
         <div className={styles.container}>
           <p className={styles.eyebrow}>Thank you</p>
 
-          <h2 className={styles.heading}>
-            Your response has been sent.
-          </h2>
+          <h2 className={styles.heading}>Your response has been sent.</h2>
 
           <p className={styles.description}>
-            Thank you for taking the time to respond.
-            We look forward to celebrating this special day with you.
+            Thank you for taking the time to respond. We look forward to
+            celebrating this special day with you.
           </p>
         </div>
       </section>
@@ -77,25 +79,25 @@ function RSVP() {
   }
 
   return (
-    <section className={styles.rsvp} id="rsvp">
+    <section
+      className={styles.rsvp}
+      id="rsvp"
+      style={{ "--rsvp-background": `url(${couple6})` }}
+    >
       <div className={styles.container}>
         <p className={styles.eyebrow}>Kindly respond</p>
 
-        <h2 className={styles.heading}>
-          Will you join us?
-        </h2>
+        <h2 className={styles.heading}>Will you join us?</h2>
 
         <p className={styles.description}>
-          Your presence would mean so much to us.
-          Please let us know if you'll be joining our celebration.
+          Your presence would mean so much to us. Please let us know if you'll
+          be joining our celebration.
         </p>
 
         <form className={styles.form} onSubmit={handleSubmit}>
           {/* Guest name */}
           <div className={styles.field}>
-            <label htmlFor="guest-name">
-              Your name
-            </label>
+            <label htmlFor="guest-name">Your name</label>
 
             <input
               id="guest-name"
@@ -118,8 +120,8 @@ function RSVP() {
                   type="radio"
                   name="attendance"
                   value="Yes"
-                  checked={attendance === 'Yes'}
-                  onChange={() => handleAttendanceChange('Yes')}
+                  checked={attendance === "Yes"}
+                  onChange={() => handleAttendanceChange("Yes")}
                   required
                 />
 
@@ -131,8 +133,8 @@ function RSVP() {
                   type="radio"
                   name="attendance"
                   value="No"
-                  checked={attendance === 'No'}
-                  onChange={() => handleAttendanceChange('No')}
+                  checked={attendance === "No"}
+                  onChange={() => handleAttendanceChange("No")}
                 />
 
                 <span>Regretfully declines</span>
@@ -142,9 +144,7 @@ function RSVP() {
 
           {/* Number of guests */}
           <div className={styles.field}>
-            <label htmlFor="guest-count">
-              Number of guests
-            </label>
+            <label htmlFor="guest-count">Number of guests</label>
 
             <input
               id="guest-count"
@@ -157,16 +157,12 @@ function RSVP() {
               required={isAttending}
             />
 
-            <span className={styles.hint}>
-              Including yourself.
-            </span>
+            <span className={styles.hint}>Including yourself.</span>
           </div>
 
           {/* Optional message */}
           <div className={styles.field}>
-            <label htmlFor="guest-message">
-              A message for us (optional)
-            </label>
+            <label htmlFor="guest-message">A message for us (optional)</label>
 
             <textarea
               id="guest-message"
@@ -178,10 +174,10 @@ function RSVP() {
           </div>
 
           {/* Error message */}
-          {status === 'error' && (
+          {status === "error" && (
             <p className={styles.error} role="alert">
-              Something went wrong while sending your response.
-              Please try again.
+              Something went wrong while sending your response. Please try
+              again.
             </p>
           )}
 
@@ -189,9 +185,9 @@ function RSVP() {
           <button
             type="submit"
             className={styles.submitButton}
-            disabled={status === 'submitting'}
+            disabled={status === "submitting"}
           >
-            {status === 'submitting' ? 'Sending...' : 'Send Reply'}
+            {status === "submitting" ? "Sending..." : "Send Reply"}
           </button>
         </form>
       </div>

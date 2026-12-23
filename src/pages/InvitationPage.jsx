@@ -2,7 +2,8 @@ import Hero from "../components/Hero/Hero";
 import PersonalMessage from "../components/PersonalMessage/PersonalMessage";
 import WeddingDetails from "../components/WeddingDetails/WeddingDetails";
 import styles from "./InvitationPage.module.css";
-import RSVP from '../components/Rsvp/RSVP';
+import RSVP from "../components/Rsvp/RSVP";
+import Footer from "../components/Footer/Footer";
 
 function InvitationPage() {
   return (
@@ -14,6 +15,7 @@ function InvitationPage() {
 
       <WeddingDetails />
       <RSVP />
+      <Footer />
     </>
   );
 }

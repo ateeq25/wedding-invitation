@@ -53,8 +53,8 @@ function OpeningScreen({ onComplete }) {
           initial="hidden"
           animate={isOpening ? "exit" : "visible"}
           transition={{
-            delayChildren: 1.7,
-            staggerChildren: 0.07,
+            delayChildren: isOpening ? 0 : 1.7,
+            staggerChildren: isOpening ? 0 : 0.07,
           }}
           aria-label={heading}
         >
